@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.network-awai-itonami-agent-treasury-tokyo2026-v1",
+  "ontologyApiName": "networkAwaiItonamiAgentTreasuryTokyo2026",
+  "ontologySha256": "b33ca0b3437afde44acb58855436e7132728f21b06bb974ed4b9d1adcd80062a",
+  "ontologyMetadataSha256": "b69e18b61a3d1744fc46adaa0eaef9169fde2a52b060422cdbbf4f8b8713fd5c",
+  "sdkTreeSha256": "8430611cee884613cffa61d882c2911116ae59d9298dc87f3ae11d3dab5db111",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "4bd62e7ff593b7bd981288ade24028da949d0553341b673756e1f418b14722e4"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "86f758870ac0494b9ab0d8891570ebd3d70fad4bb236bc0725d22f0c8184b7bb"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "f29854385de4e28a4c0957aee4f8206ba4002195f6c1ec9aa74d92fcf77e01cb"
+    },
+    {
+      "path": "sdk/ontology/actions/captureTreasurySnapshot.ts",
+      "sha256": "1a9d3736e530d45429cd618652b9940935f30cef17b657337a1e6e05ed9cc35c"
+    },
+    {
+      "path": "sdk/ontology/actions/generateUniswapQuotePlan.ts",
+      "sha256": "6bca14e97add904d243542918bbd660c51e7ace2550b91060d6f360301cd3e6c"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateEnsv2Preflight.ts",
+      "sha256": "8d7642eb4c82b64d3b55947bb9e0989754a5a70321749fa0fdc7bcd6f1e10379"
+    },
+    {
+      "path": "sdk/ontology/actions/recordWalletHandoff.ts",
+      "sha256": "f5604497cc974b34f06d2c9ea3a1fb82d5bf1562291f074e766b23ed1d144f3b"
+    },
+    {
+      "path": "sdk/ontology/actions/runInterceptaQuickScan.ts",
+      "sha256": "c9625a79c7c54697f6ac2f00d32da19e35a4b3d35130e6339020e477e7814f19"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "eaf0807af06a6ecff77218df59e1475590bfdfe1501610bd217b0a2c570f641a"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "28682d3c80372fb54cf5b4c36baeef31789de56dd06a053003ec980e73ed7399"
+    },
+    {
+      "path": "sdk/ontology/objects/BotTreasuryStatus.ts",
+      "sha256": "7327eec6a327f82da2dad791a637c46867b7f0683426d77e8cc288012f799291"
+    },
+    {
+      "path": "sdk/ontology/objects/EnsV2Registration.ts",
+      "sha256": "d7030fa94aade46c649653cb6b72b37c7d37b36c2f480530c8e55f444bfe2722"
+    },
+    {
+      "path": "sdk/ontology/objects/RiskScreeningResult.ts",
+      "sha256": "8c4ec3ae4d0bfa01dff383e5dd3344c9e7ad07677f68f999dd2593509bc90f42"
+    },
+    {
+      "path": "sdk/ontology/objects/TreasuryAgent.ts",
+      "sha256": "cf1a6afb25bb24d49cc62ab8584826cf94157c17ecdd0062a9f1726416060357"
+    },
+    {
+      "path": "sdk/ontology/objects/UniswapQuotePlan.ts",
+      "sha256": "5c9bcf20b1c03f1b2ad9e4cb473a2a7c89933bef03240b942f4d19f806423621"
+    },
+    {
+      "path": "sdk/ontology/objects/WalletHandoffEvidence.ts",
+      "sha256": "ea2f2408079a711612c165e29a202b349462f62b22320ce69f0a3253b559c08e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
