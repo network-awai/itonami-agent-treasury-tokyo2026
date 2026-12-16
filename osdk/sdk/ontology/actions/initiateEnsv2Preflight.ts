@@ -11,17 +11,11 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateEnsv2Preflight {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    approvalTxHash: {
-      displayName: 'ApprovalTxHash';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
-    };
-    chainId: {
-      displayName: 'ChainId';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     commitTxHash: {
       displayName: 'CommitTxHash';
@@ -65,16 +59,40 @@ export namespace initiateEnsv2Preflight {
       nullable: false;
       type: 'string';
     };
-    isComplete: {
-      displayName: 'IsComplete';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    ownerAddress: {
+      displayName: 'OwnerAddress';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     registerTxHash: {
       displayName: 'RegisterTxHash';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    registrationPhase: {
+      displayName: 'RegistrationPhase';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    resolverAddress: {
+      displayName: 'ResolverAddress';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +110,10 @@ export namespace initiateEnsv2Preflight {
   };
 
   /**
-   * Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record.
+   * Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff.
    */
   export interface Params {
-    readonly approvalTxHash: ActionParam.PrimitiveType<'string'>;
-
-    readonly chainId: ActionParam.PrimitiveType<'integer'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly commitTxHash?: ActionParam.PrimitiveType<'string'> | null;
 
@@ -113,9 +129,17 @@ export namespace initiateEnsv2Preflight {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isComplete?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly ownerAddress: ActionParam.PrimitiveType<'string'>;
 
     readonly registerTxHash?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registrationPhase?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly resolverAddress: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace initiateEnsv2Preflight {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record.
+     * Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateEnsv2Preflight.Params,
@@ -140,14 +164,13 @@ export namespace initiateEnsv2Preflight {
 }
 
 /**
- * Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record.
+ * Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} approvalTxHash
- * @param {ActionParam.PrimitiveType<"integer">} chainId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} [commitTxHash]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
@@ -155,15 +178,19 @@ export namespace initiateEnsv2Preflight {
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isComplete]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} ownerAddress
  * @param {ActionParam.PrimitiveType<"string">} [registerTxHash]
+ * @param {ActionParam.PrimitiveType<"string">} [registrationPhase]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} resolverAddress
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface initiateEnsv2Preflight extends ActionDefinition<initiateEnsv2Preflight.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateEnsv2Preflight';
-    description: 'Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record.';
+    description: 'Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff.';
     displayName: 'Initiate ENSv2 Preflight';
     modifiedEntities: {
       EnsV2Registration: {

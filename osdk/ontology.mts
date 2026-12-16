@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,51 +34,92 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for network-awai/itonami-agent-treasury-tokyo2026 under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
@@ -84,21 +128,25 @@ export const objTreasuryAgent = defineObject({
   apiName: "TreasuryAgent",
   displayName: "Treasury Agent",
   pluralDisplayName: "Treasury Agents",
-  description: "An autonomous on-chain agent that manages treasury assets and executes financial operations on behalf of the Itonami protocol.",
+  description: "An autonomous bot agent that manages on-chain treasury assets and executes financial operations under governance constraints.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    agentLabel: str(),
+    agentName: str(),
     walletAddress: str(),
     chainId: int(),
+    treasuryBalanceUsdc: dbl(),
+    treasuryBalanceWeth: dbl(),
     isActive: bool(),
-    lastHeartbeat: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -108,21 +156,23 @@ export const objRiskScreeningResult = defineObject({
   apiName: "RiskScreeningResult",
   displayName: "Risk Screening Result",
   pluralDisplayName: "Risk Screening Results",
-  description: "Outcome of an Intercepta Quick Scan gate evaluation for a payee, classifying risk as clear, risky, or unavailable.",
+  description: "Outcome of an Intercepta Quick Scan gate check for an x402 payee, classifying the counterparty as clear, risky, or unavailable.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     payeeAddress: str(),
-    riskClassification: str(),
+    screeningStatus: str(),
+    riskScore: dbl(),
     scanTimestamp: ts(),
-    isGatePassed: bool(),
-    screeningSource: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -132,22 +182,25 @@ export const objUniswapQuotePlan = defineObject({
   apiName: "UniswapQuotePlan",
   displayName: "Uniswap Quote Plan",
   pluralDisplayName: "Uniswap Quote Plans",
-  description: "A planned Uniswap v3 WETH-to-USDC swap on Base with pre-flight balance, allowance, minimum-output, recipient, and deadline checks.",
+  description: "A planned Uniswap v3 WETH-to-USDC swap on Base with full pre-flight checks including balance, allowance, minimum-output, recipient, and deadline validation.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     quoteId: str(),
-    inputAmount: dbl(),
-    outputAmount: dbl(),
-    minOutputAmount: dbl(),
-    recipientAddress: str(),
-    deadline: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    sourceToken: str(),
+    targetToken: str(),
+    amountInWei: str(),
+    expectedAmountOut: dbl(),
+    minAmountOut: dbl(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -157,22 +210,25 @@ export const objEnsV2Registration = defineObject({
   apiName: "EnsV2Registration",
   displayName: "ENSv2 Registration",
   pluralDisplayName: "ENSv2 Registrations",
-  description: "An ENSv2 name registration lifecycle on Sepolia, covering approval, commit, and register steps with wallet handoff.",
+  description: "An ENSv2 name registration lifecycle on Sepolia, tracking approval, commit, and register phases with browser-wallet handoff evidence.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     ensName: str(),
-    chainId: int(),
-    approvalTxHash: str(),
+    ownerAddress: str(),
+    resolverAddress: str(),
+    registrationPhase: str(),
     commitTxHash: str(),
     registerTxHash: str(),
-    isComplete: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -182,21 +238,25 @@ export const objWalletHandoffEvidence = defineObject({
   apiName: "WalletHandoffEvidence",
   displayName: "Wallet Handoff Evidence",
   pluralDisplayName: "Wallet Handoff Evidences",
-  description: "Record of a browser-wallet handoff event where a user was prompted to sign an on-chain transaction, with no team-submitted transactions.",
+  description: "Cryptographic evidence of a browser-wallet handoff event, proving that a user wallet click was required and no transaction was submitted by the project team.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     handoffType: str(),
-    walletProvider: str(),
-    evidenceUrl: str(),
-    userConfirmed: bool(),
+    userWalletAddress: str(),
+    signatureDigest: str(),
     handoffTimestamp: ts(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isVerified: bool(),
+    relatedEntityId: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -206,28 +266,32 @@ export const objBotTreasuryStatus = defineObject({
   apiName: "BotTreasuryStatus",
   displayName: "Bot Treasury Status",
   pluralDisplayName: "Bot Treasury Statuses",
-  description: "Read-only snapshot of current bot treasury balances and positions across chains, fetched from the evidence page.",
+  description: "A point-in-time snapshot of the bot economy treasury state, aggregating balances, pending operations, and governance posture.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     snapshotTimestamp: ts(),
-    wethBalance: dbl(),
-    usdcBalance: dbl(),
-    isUnavailable: bool(),
-    chainId: int(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    totalUsdcBalance: dbl(),
+    totalWethBalance: dbl(),
+    activeAgentCount: int(),
+    pendingOperations: int(),
+    governancePosture: str(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
 });
 
-export const linkAgentScreeningResults = defineLink({
-  apiName: "agentScreeningResults",
+export const linkAgentScreeningResult = defineLink({
+  apiName: "agentScreeningResult",
   one: {
     object: objTreasuryAgent,
     metadata: {
@@ -240,17 +304,17 @@ export const linkAgentScreeningResults = defineLink({
   toMany: {
     object: objRiskScreeningResult,
     metadata: {
-      apiName: "agent",
-      displayName: "agent",
-      pluralDisplayName: "agent",
+      apiName: "screenedAgent",
+      displayName: "screenedAgent",
+      pluralDisplayName: "screenedAgent",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAgentQuotePlans = defineLink({
-  apiName: "agentQuotePlans",
+export const linkAgentQuotePlan = defineLink({
+  apiName: "agentQuotePlan",
   one: {
     object: objTreasuryAgent,
     metadata: {
@@ -263,95 +327,160 @@ export const linkAgentQuotePlans = defineLink({
   toMany: {
     object: objUniswapQuotePlan,
     metadata: {
-      apiName: "agent",
-      displayName: "agent",
-      pluralDisplayName: "agent",
+      apiName: "planningAgent",
+      displayName: "planningAgent",
+      pluralDisplayName: "planningAgent",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkQuotePlanHandoffs = defineLink({
-  apiName: "quotePlanHandoffs",
+export const linkQuotePlanHandoffEvidence = defineLink({
+  apiName: "quotePlanHandoffEvidence",
   one: {
     object: objUniswapQuotePlan,
     metadata: {
-      apiName: "handoffRecords",
-      displayName: "handoffRecords",
-      pluralDisplayName: "handoffRecords",
+      apiName: "handoffEvidences",
+      displayName: "handoffEvidences",
+      pluralDisplayName: "handoffEvidences",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWalletHandoffEvidence,
     metadata: {
-      apiName: "quotePlan",
-      displayName: "quotePlan",
-      pluralDisplayName: "quotePlan",
+      apiName: "evidenceForPlan",
+      displayName: "evidenceForPlan",
+      pluralDisplayName: "evidenceForPlan",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkRegistrationHandoffs = defineLink({
-  apiName: "registrationHandoffs",
+export const linkEnsRegistrationHandoffEvidence = defineLink({
+  apiName: "ensRegistrationHandoffEvidence",
   one: {
     object: objEnsV2Registration,
     metadata: {
-      apiName: "handoffRecords",
-      displayName: "handoffRecords",
-      pluralDisplayName: "handoffRecords",
+      apiName: "handoffEvidences",
+      displayName: "handoffEvidences",
+      pluralDisplayName: "handoffEvidences",
       visibility: "NORMAL",
     },
   },
   toMany: {
     object: objWalletHandoffEvidence,
     metadata: {
-      apiName: "registration",
-      displayName: "registration",
-      pluralDisplayName: "registration",
+      apiName: "evidenceForRegistration",
+      displayName: "evidenceForRegistration",
+      pluralDisplayName: "evidenceForRegistration",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkAgentTreasurySnapshots = defineLink({
-  apiName: "agentTreasurySnapshots",
+export const linkTreasuryStatusAgentSnapshot = defineLink({
+  apiName: "treasuryStatusAgentSnapshot",
   one: {
-    object: objTreasuryAgent,
+    object: objBotTreasuryStatus,
     metadata: {
-      apiName: "treasurySnapshots",
-      displayName: "treasurySnapshots",
-      pluralDisplayName: "treasurySnapshots",
+      apiName: "includedAgents",
+      displayName: "includedAgents",
+      pluralDisplayName: "includedAgents",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objBotTreasuryStatus,
+    object: objTreasuryAgent,
     metadata: {
-      apiName: "agent",
-      displayName: "agent",
-      pluralDisplayName: "agent",
+      apiName: "statusSnapshot",
+      displayName: "statusSnapshot",
+      pluralDisplayName: "statusSnapshot",
       visibility: "NORMAL",
     },
   },
   manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiAgentTreasuryTokyo2026ToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiAgentTreasuryTokyo2026GovernedRecords",
+      displayName: "itonamiAgentTreasuryTokyo2026GovernedRecords",
+      pluralDisplayName: "itonamiAgentTreasuryTokyo2026GovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTreasuryAgent,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiAgentTreasuryTokyo2026ToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiAgentTreasuryTokyo2026DomainItems",
+      displayName: "itonamiAgentTreasuryTokyo2026DomainItems",
+      pluralDisplayName: "itonamiAgentTreasuryTokyo2026DomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objTreasuryAgent,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionCaptureTreasurySnapshot = defineCreateObjectAction({
+  objectType: objBotTreasuryStatus,
+  apiName: "capture-treasury-snapshot",
+  displayName: "Capture Treasury Snapshot",
+  description: "Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
+    snapshotTimestamp: reqTs(),
+    totalUsdcBalance: reqDbl(),
+    totalWethBalance: reqDbl(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
 });
 
 export const actionRunInterceptaQuickScan = defineCreateObjectAction({
   objectType: objRiskScreeningResult,
   apiName: "run-intercepta-quick-scan",
   displayName: "Run Intercepta Quick Scan",
-  description: "Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result.",
+  description: "Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     payeeAddress: reqStr(),
-    riskClassification: reqStr(),
-    scanTimestamp: reqTs(),
+    screeningStatus: reqStr(),
+    riskScore: reqDbl(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -364,13 +493,13 @@ export const actionGenerateUniswapQuotePlan = defineCreateObjectAction({
   objectType: objUniswapQuotePlan,
   apiName: "generate-uniswap-quote-plan",
   displayName: "Generate Uniswap Quote Plan",
-  description: "Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks.",
+  description: "Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     quoteId: reqStr(),
-    inputAmount: reqDbl(),
-    outputAmount: reqDbl(),
+    sourceToken: reqStr(),
+    targetToken: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -383,13 +512,13 @@ export const actionInitiateEnsv2Preflight = defineCreateObjectAction({
   objectType: objEnsV2Registration,
   apiName: "initiate-ensv2-preflight",
   displayName: "Initiate ENSv2 Preflight",
-  description: "Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record.",
+  description: "Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     ensName: reqStr(),
-    chainId: reqInt(),
-    approvalTxHash: reqStr(),
+    ownerAddress: reqStr(),
+    resolverAddress: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -402,32 +531,13 @@ export const actionRecordWalletHandoff = defineCreateObjectAction({
   objectType: objWalletHandoffEvidence,
   apiName: "record-wallet-handoff",
   displayName: "Record Wallet Handoff",
-  description: "Log a browser-wallet handoff event where the user was prompted to sign an on-chain transaction.",
+  description: "Records cryptographic evidence of a browser-wallet handoff event, binding the user click to the associated quote plan or registration.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     handoffType: reqStr(),
-    walletProvider: reqStr(),
-    evidenceUrl: reqStr(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionCaptureTreasurySnapshot = defineCreateObjectAction({
-  objectType: objBotTreasuryStatus,
-  apiName: "capture-treasury-snapshot",
-  displayName: "Capture Treasury Snapshot",
-  description: "Fetch and record a read-only snapshot of current bot treasury balances and positions.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    snapshotTimestamp: reqTs(),
-    wethBalance: reqDbl(),
-    usdcBalance: reqDbl(),
+    userWalletAddress: reqStr(),
+    signatureDigest: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),

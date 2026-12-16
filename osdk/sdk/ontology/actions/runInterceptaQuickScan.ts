@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace runInterceptaQuickScan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,11 +47,11 @@ export namespace runInterceptaQuickScan {
       nullable: false;
       type: 'string';
     };
-    isGatePassed: {
-      displayName: 'IsGatePassed';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
     payeeAddress: {
       displayName: 'PayeeAddress';
@@ -53,22 +59,28 @@ export namespace runInterceptaQuickScan {
       nullable: false;
       type: 'string';
     };
-    riskClassification: {
-      displayName: 'RiskClassification';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    riskScore: {
+      displayName: 'RiskScore';
       multiplicity: false;
       nullable: false;
-      type: 'string';
+      type: 'double';
     };
     scanTimestamp: {
       displayName: 'ScanTimestamp';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'timestamp';
     };
-    screeningSource: {
-      displayName: 'ScreeningSource';
+    screeningStatus: {
+      displayName: 'ScreeningStatus';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -86,9 +98,11 @@ export namespace runInterceptaQuickScan {
   };
 
   /**
-   * Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result.
+   * Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -99,15 +113,17 @@ export namespace runInterceptaQuickScan {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isGatePassed?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly payeeAddress: ActionParam.PrimitiveType<'string'>;
 
-    readonly riskClassification: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly scanTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly riskScore: ActionParam.PrimitiveType<'double'>;
 
-    readonly screeningSource?: ActionParam.PrimitiveType<'string'> | null;
+    readonly scanTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly screeningStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace runInterceptaQuickScan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result.
+     * Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: runInterceptaQuickScan.Params,
@@ -132,29 +148,31 @@ export namespace runInterceptaQuickScan {
 }
 
 /**
- * Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result.
+ * Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isGatePassed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} payeeAddress
- * @param {ActionParam.PrimitiveType<"string">} riskClassification
- * @param {ActionParam.PrimitiveType<"timestamp">} scanTimestamp
- * @param {ActionParam.PrimitiveType<"string">} [screeningSource]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"double">} riskScore
+ * @param {ActionParam.PrimitiveType<"timestamp">} [scanTimestamp]
+ * @param {ActionParam.PrimitiveType<"string">} screeningStatus
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface runInterceptaQuickScan extends ActionDefinition<runInterceptaQuickScan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'runInterceptaQuickScan';
-    description: 'Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result.';
+    description: 'Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score.';
     displayName: 'Run Intercepta Quick Scan';
     modifiedEntities: {
       RiskScreeningResult: {

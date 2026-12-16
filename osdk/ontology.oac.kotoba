@@ -6,111 +6,131 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "network-awai/itonami-agent-treasury-tokyo2026")
   (:iri-base "https://itonami.cloud/ns/itonami-agent-treasury-tokyo2026#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-agent-treasury-tokyo2026/TreasuryAgent
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-agent-treasury-tokyo2026/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-agent-treasury-tokyo2026/entityId)
-    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/agentLabel :itonami-agent-treasury-tokyo2026/walletAddress :itonami-agent-treasury-tokyo2026/chainId :itonami-agent-treasury-tokyo2026/isActive :itonami-agent-treasury-tokyo2026/lastHeartbeat])
-    (:invariant "A TreasuryAgent must have isActive=true before any quote plan or registration can be created for it.")
+    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/agentName :itonami-agent-treasury-tokyo2026/walletAddress :itonami-agent-treasury-tokyo2026/chainId :itonami-agent-treasury-tokyo2026/treasuryBalanceUsdc :itonami-agent-treasury-tokyo2026/treasuryBalanceWeth :itonami-agent-treasury-tokyo2026/isActive])
+    (:invariant "A TreasuryAgent must maintain a governanceLevel of VALIDATE_ONLY until at least one RiskScreeningResult with status CLEAR exists for its wal")
     (:meaning "governance"))
 
   (class :itonami-agent-treasury-tokyo2026/RiskScreeningResult
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-agent-treasury-tokyo2026/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-agent-treasury-tokyo2026/entityId)
-    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/payeeAddress :itonami-agent-treasury-tokyo2026/riskClassification :itonami-agent-treasury-tokyo2026/scanTimestamp :itonami-agent-treasury-tokyo2026/isGatePassed :itonami-agent-treasury-tokyo2026/screeningSource])
-    (:invariant "No UniswapQuotePlan may be generated for a payee whose RiskScreeningResult has riskClassification='risky' or isGatePassed=false.")
-    (:meaning "compliance"))
+    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/payeeAddress :itonami-agent-treasury-tokyo2026/screeningStatus :itonami-agent-treasury-tokyo2026/riskScore :itonami-agent-treasury-tokyo2026/scanTimestamp])
+    (:invariant "An UniswapQuotePlan cannot transition to execution state unless both balanceSufficient and allowanceSufficient are true and a WalletHandoffE")
+    (:meaning "safety"))
 
   (class :itonami-agent-treasury-tokyo2026/UniswapQuotePlan
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-agent-treasury-tokyo2026/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-agent-treasury-tokyo2026/entityId)
-    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/quoteId :itonami-agent-treasury-tokyo2026/inputAmount :itonami-agent-treasury-tokyo2026/outputAmount :itonami-agent-treasury-tokyo2026/minOutputAmount :itonami-agent-treasury-tokyo2026/recipientAddress :itonami-agent-treasury-tokyo2026/deadline])
-    (:invariant "Every UniswapQuotePlan must have isUnsigned=true; no transaction is ever submitted by the project team.")
-    (:meaning "security"))
+    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/quoteId :itonami-agent-treasury-tokyo2026/sourceToken :itonami-agent-treasury-tokyo2026/targetToken :itonami-agent-treasury-tokyo2026/amountInWei :itonami-agent-treasury-tokyo2026/expectedAmountOut :itonami-agent-treasury-tokyo2026/minAmountOut])
+    (:invariant "An EnsV2Registration must progress through PREFLIGHT → APPROVAL → COMMIT → REGISTERED in strict order; no phase may be skipped and each tran")
+    (:meaning "lifecycle"))
 
   (class :itonami-agent-treasury-tokyo2026/EnsV2Registration
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-agent-treasury-tokyo2026/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-agent-treasury-tokyo2026/entityId)
-    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/ensName :itonami-agent-treasury-tokyo2026/chainId :itonami-agent-treasury-tokyo2026/approvalTxHash :itonami-agent-treasury-tokyo2026/commitTxHash :itonami-agent-treasury-tokyo2026/registerTxHash :itonami-agent-treasury-tokyo2026/isComplete])
-    (:invariant "Every WalletHandoffEvidence must have userConfirmed=true and a non-empty evidenceUrl before the associated operation proceeds.")
-    (:meaning "audit"))
+    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/ensName :itonami-agent-treasury-tokyo2026/ownerAddress :itonami-agent-treasury-tokyo2026/resolverAddress :itonami-agent-treasury-tokyo2026/registrationPhase :itonami-agent-treasury-tokyo2026/commitTxHash :itonami-agent-treasury-tokyo2026/registerTxHash])
+    (:invariant "A BotTreasuryStatus snapshot must only include TreasuryAgents whose isActive=true at the snapshotTimestamp; inactive agents are excluded fro")
+    (:meaning "data-integrity"))
 
   (class :itonami-agent-treasury-tokyo2026/WalletHandoffEvidence
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-agent-treasury-tokyo2026/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-agent-treasury-tokyo2026/entityId)
-    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/handoffType :itonami-agent-treasury-tokyo2026/walletProvider :itonami-agent-treasury-tokyo2026/evidenceUrl :itonami-agent-treasury-tokyo2026/userConfirmed :itonami-agent-treasury-tokyo2026/handoffTimestamp])
-    (:invariant "An EnsV2Registration cannot have a registerTxHash without first having both approvalTxHash and commitTxHash populated.")
-    (:meaning "workflow"))
+    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/handoffType :itonami-agent-treasury-tokyo2026/userWalletAddress :itonami-agent-treasury-tokyo2026/signatureDigest :itonami-agent-treasury-tokyo2026/handoffTimestamp :itonami-agent-treasury-tokyo2026/isVerified :itonami-agent-treasury-tokyo2026/relatedEntityId])
+    (:invariant "Every WalletHandoffEvidence must have a non-null signatureDigest and isVerified=true before any associated UniswapQuotePlan or EnsV2Registra")
+    (:meaning "audit"))
 
   (class :itonami-agent-treasury-tokyo2026/BotTreasuryStatus
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-agent-treasury-tokyo2026/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-agent-treasury-tokyo2026/entityId)
-    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/snapshotTimestamp :itonami-agent-treasury-tokyo2026/wethBalance :itonami-agent-treasury-tokyo2026/usdcBalance :itonami-agent-treasury-tokyo2026/isUnavailable :itonami-agent-treasury-tokyo2026/chainId])
-    (:invariant "If BotTreasuryStatus.isUnavailable=true, no quote plan generation or registration initiation may proceed for that agent.")
-    (:meaning "reliability"))
+    (:required [:itonami-agent-treasury-tokyo2026/entityId :itonami-agent-treasury-tokyo2026/snapshotTimestamp :itonami-agent-treasury-tokyo2026/totalUsdcBalance :itonami-agent-treasury-tokyo2026/totalWethBalance :itonami-agent-treasury-tokyo2026/activeAgentCount :itonami-agent-treasury-tokyo2026/pendingOperations :itonami-agent-treasury-tokyo2026/governancePosture])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A point-in-time snapshot of the bot economy treasury state, aggregating balances, pending operations, and governance posture."))
 
-  (relation :itonami-agent-treasury-tokyo2026/agentScreeningResults
+  (relation :itonami-agent-treasury-tokyo2026/agentScreeningResult
     (:from :itonami-agent-treasury-tokyo2026/TreasuryAgent)
     (:to :itonami-agent-treasury-tokyo2026/RiskScreeningResult)
     (:foreign-key :itonami-agent-treasury-tokyo2026/entityId))
 
-  (relation :itonami-agent-treasury-tokyo2026/agentQuotePlans
+  (relation :itonami-agent-treasury-tokyo2026/agentQuotePlan
     (:from :itonami-agent-treasury-tokyo2026/TreasuryAgent)
     (:to :itonami-agent-treasury-tokyo2026/UniswapQuotePlan)
     (:foreign-key :itonami-agent-treasury-tokyo2026/entityId))
 
-  (relation :itonami-agent-treasury-tokyo2026/quotePlanHandoffs
+  (relation :itonami-agent-treasury-tokyo2026/quotePlanHandoffEvidence
     (:from :itonami-agent-treasury-tokyo2026/UniswapQuotePlan)
     (:to :itonami-agent-treasury-tokyo2026/WalletHandoffEvidence)
     (:foreign-key :itonami-agent-treasury-tokyo2026/entityId))
 
-  (relation :itonami-agent-treasury-tokyo2026/registrationHandoffs
+  (relation :itonami-agent-treasury-tokyo2026/ensRegistrationHandoffEvidence
     (:from :itonami-agent-treasury-tokyo2026/EnsV2Registration)
     (:to :itonami-agent-treasury-tokyo2026/WalletHandoffEvidence)
     (:foreign-key :itonami-agent-treasury-tokyo2026/entityId))
 
-  (relation :itonami-agent-treasury-tokyo2026/agentTreasurySnapshots
-    (:from :itonami-agent-treasury-tokyo2026/TreasuryAgent)
-    (:to :itonami-agent-treasury-tokyo2026/BotTreasuryStatus)
+  (relation :itonami-agent-treasury-tokyo2026/treasuryStatusAgentSnapshot
+    (:from :itonami-agent-treasury-tokyo2026/BotTreasuryStatus)
+    (:to :itonami-agent-treasury-tokyo2026/TreasuryAgent)
     (:foreign-key :itonami-agent-treasury-tokyo2026/entityId))
 
-  (action :itonami-agent-treasury-tokyo2026/run-intercepta-quick-scan
-    (:target :itonami-agent-treasury-tokyo2026/RiskScreeningResult)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result."))
+  (cross-relation :itonami-agent-treasury-tokyo2026/itonamiAgentTreasuryTokyo2026ToRepositoryAnchor
+    (:from :itonami-agent-treasury-tokyo2026/TreasuryAgent)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-agent-treasury-tokyo2026/repositoryAnchorId))
 
-  (action :itonami-agent-treasury-tokyo2026/generate-uniswap-quote-plan
-    (:target :itonami-agent-treasury-tokyo2026/UniswapQuotePlan)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks."))
-
-  (action :itonami-agent-treasury-tokyo2026/initiate-ensv2-preflight
-    (:target :itonami-agent-treasury-tokyo2026/EnsV2Registration)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record."))
-
-  (action :itonami-agent-treasury-tokyo2026/record-wallet-handoff
-    (:target :itonami-agent-treasury-tokyo2026/WalletHandoffEvidence)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Log a browser-wallet handoff event where the user was prompted to sign an on-chain transaction."))
+  (cross-relation :itonami-agent-treasury-tokyo2026/itonamiAgentTreasuryTokyo2026ToCanonicalParent
+    (:from :itonami-agent-treasury-tokyo2026/TreasuryAgent)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-agent-treasury-tokyo2026/canonicalTargetId))
 
   (action :itonami-agent-treasury-tokyo2026/capture-treasury-snapshot
     (:target :itonami-agent-treasury-tokyo2026/BotTreasuryStatus)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Fetch and record a read-only snapshot of current bot treasury balances and positions."))
+    (:meaning "Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents."))
+
+  (action :itonami-agent-treasury-tokyo2026/run-intercepta-quick-scan
+    (:target :itonami-agent-treasury-tokyo2026/RiskScreeningResult)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score."))
+
+  (action :itonami-agent-treasury-tokyo2026/generate-uniswap-quote-plan
+    (:target :itonami-agent-treasury-tokyo2026/UniswapQuotePlan)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation."))
+
+  (action :itonami-agent-treasury-tokyo2026/initiate-ensv2-preflight
+    (:target :itonami-agent-treasury-tokyo2026/EnsV2Registration)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff."))
+
+  (action :itonami-agent-treasury-tokyo2026/record-wallet-handoff
+    (:target :itonami-agent-treasury-tokyo2026/WalletHandoffEvidence)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records cryptographic evidence of a browser-wallet handoff event, binding the user click to the associated quote plan or registration."))
 
 )

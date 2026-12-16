@@ -4,6 +4,8 @@ import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RiskScreeningResult } from './RiskScreeningResult.js';
 import type { UniswapQuotePlan } from './UniswapQuotePlan.js';
 import type { BotTreasuryStatus } from './BotTreasuryStatus.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,7 +21,8 @@ import type {
 
 export namespace TreasuryAgent {
   export type PropertyKeys =
-    | 'agentLabel'
+    | 'agentName'
+    | 'canonicalTargetId'
     | 'chainId'
     | 'createdAt'
     | 'egressPermitted'
@@ -27,24 +30,35 @@ export namespace TreasuryAgent {
     | 'executionMode'
     | 'governanceStatus'
     | 'isActive'
-    | 'lastHeartbeat'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'treasuryBalanceUsdc'
+    | 'treasuryBalanceWeth'
     | 'updatedAt'
     | 'validationDigest'
     | 'walletAddress';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly quotePlans: UniswapQuotePlan.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
     readonly screeningResults: RiskScreeningResult.ObjectSet;
-    readonly treasurySnapshots: BotTreasuryStatus.ObjectSet;
+    readonly statusSnapshot: $SingleLinkAccessor<BotTreasuryStatus>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AgentLabel'
+     *   display name: 'AgentName'
      */
-    readonly agentLabel: $PropType['string'] | undefined;
+    readonly agentName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -90,9 +104,27 @@ export namespace TreasuryAgent {
     /**
      *   property status: active
      *
-     *   display name: 'LastHeartbeat'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastHeartbeat: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TreasuryBalanceUsdc'
+     */
+    readonly treasuryBalanceUsdc: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TreasuryBalanceWeth'
+     */
+    readonly treasuryBalanceWeth: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -141,7 +173,7 @@ export interface TreasuryAgent extends $ObjectTypeDefinition {
     strictProps: TreasuryAgent.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TreasuryAgent';
-    description: 'An autonomous on-chain agent that manages treasury assets and executes financial operations on behalf of the Itonami protocol.';
+    description: 'An autonomous bot agent that manages on-chain treasury assets and executes financial operations under governance constraints.';
     displayName: 'Treasury Agent';
     icon: {
       type: 'blueprint';
@@ -150,15 +182,17 @@ export interface TreasuryAgent extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       quotePlans: $ObjectMetadata.Link<UniswapQuotePlan, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
       screeningResults: $ObjectMetadata.Link<RiskScreeningResult, true>;
-      treasurySnapshots: $ObjectMetadata.Link<BotTreasuryStatus, true>;
+      statusSnapshot: $ObjectMetadata.Link<BotTreasuryStatus, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -167,9 +201,15 @@ export interface TreasuryAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'AgentLabel'
+       *   display name: 'AgentName'
        */
-      agentLabel: $PropertyDef<'string', 'nullable', 'single'>;
+      agentName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +255,27 @@ export interface TreasuryAgent extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastHeartbeat'
+       *   display name: 'OntologyVerificationState'
        */
-      lastHeartbeat: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TreasuryBalanceUsdc'
+       */
+      treasuryBalanceUsdc: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TreasuryBalanceWeth'
+       */
+      treasuryBalanceWeth: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *

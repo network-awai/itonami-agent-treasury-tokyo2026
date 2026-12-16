@@ -3,8 +3,30 @@ export const ONTOLOGY_RID = "ri.ontology.main.ontology.network-awai-itonami-agen
 export const ONTOLOGY_NAMESPACE = "network.awai.itonamiagenttreasurytokyo2026" as const;
 export const ONTOLOGY_API_NAME = "networkAwaiItonamiAgentTreasuryTokyo2026" as const;
 export const ONTOLOGY_DISPLAY_NAME = "Itonami Agent Treasury" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for autonomous agent treasury operations including risk screening, DEX quote planning, ENSv2 registration, and wallet handoff evidence across Base and Sepolia networks." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
+export const ONTOLOGY_SUMMARY = "Ontology for autonomous bot treasury operations on Base, covering risk screening, Uniswap quote planning, ENSv2 registration, wallet handoff evidence, and treasury agent lifecycle management." as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "hypothesis" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.SekaiShushuDomain" as const;
+export const CANONICAL_PARENT_INTERFACE = "gov.DomainGovernedArtifact" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.SekaiShushuDomain)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "itonamiAgentTreasuryTokyo2026ToRepositoryAnchor",
+    "fromObject": "TreasuryAgent",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "itonamiAgentTreasuryTokyo2026ToCanonicalParent",
+    "fromObject": "TreasuryAgent",
+    "targetObject": "oac.SekaiShushuDomain",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 3 as const;
 export const SDK_PACKAGE_NAME = "@itonami/itonami-agent-treasury-tokyo2026-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
@@ -25,6 +47,10 @@ export const OBJECT_TYPE_PRIMARY_KEYS = {
   "BotTreasuryStatus": "entityId"
 } as const;
 export const ACTION_BINDINGS = {
+  "capture-treasury-snapshot": {
+    "objectType": "BotTreasuryStatus",
+    "primaryKey": "entityId"
+  },
   "run-intercepta-quick-scan": {
     "objectType": "RiskScreeningResult",
     "primaryKey": "entityId"
@@ -39,10 +65,6 @@ export const ACTION_BINDINGS = {
   },
   "record-wallet-handoff": {
     "objectType": "WalletHandoffEvidence",
-    "primaryKey": "entityId"
-  },
-  "capture-treasury-snapshot": {
-    "objectType": "BotTreasuryStatus",
     "primaryKey": "entityId"
   }
 } as const;

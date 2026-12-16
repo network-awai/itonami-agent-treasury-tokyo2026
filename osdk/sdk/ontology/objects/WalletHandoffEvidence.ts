@@ -18,25 +18,35 @@ import type {
 
 export namespace WalletHandoffEvidence {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
-    | 'evidenceUrl'
     | 'executionMode'
     | 'governanceStatus'
     | 'handoffTimestamp'
     | 'handoffType'
+    | 'isVerified'
+    | 'ontologyVerificationState'
+    | 'relatedEntityId'
+    | 'repositoryAnchorId'
+    | 'signatureDigest'
     | 'updatedAt'
-    | 'userConfirmed'
-    | 'validationDigest'
-    | 'walletProvider';
+    | 'userWalletAddress'
+    | 'validationDigest';
 
   export interface Links {
-    readonly quotePlan: $SingleLinkAccessor<UniswapQuotePlan>;
-    readonly registration: $SingleLinkAccessor<EnsV2Registration>;
+    readonly evidenceForPlan: $SingleLinkAccessor<UniswapQuotePlan>;
+    readonly evidenceForRegistration: $SingleLinkAccessor<EnsV2Registration>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -55,12 +65,6 @@ export namespace WalletHandoffEvidence {
      *   display name: 'EntityId'
      */
     readonly entityId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'EvidenceUrl'
-     */
-    readonly evidenceUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,27 +92,51 @@ export namespace WalletHandoffEvidence {
     /**
      *   property status: active
      *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RelatedEntityId'
+     */
+    readonly relatedEntityId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SignatureDigest'
+     */
+    readonly signatureDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UserConfirmed'
+     *   display name: 'UserWalletAddress'
      */
-    readonly userConfirmed: $PropType['boolean'] | undefined;
+    readonly userWalletAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WalletProvider'
-     */
-    readonly walletProvider: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -139,7 +167,7 @@ export interface WalletHandoffEvidence extends $ObjectTypeDefinition {
     strictProps: WalletHandoffEvidence.StrictProps;
     requiredProps: 'entityId';
     apiName: 'WalletHandoffEvidence';
-    description: 'Record of a browser-wallet handoff event where a user was prompted to sign an on-chain transaction, with no team-submitted transactions.';
+    description: 'Cryptographic evidence of a browser-wallet handoff event, proving that a user wallet click was required and no transaction was submitted by the project team.';
     displayName: 'Wallet Handoff Evidence';
     icon: {
       type: 'blueprint';
@@ -148,19 +176,25 @@ export interface WalletHandoffEvidence extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      quotePlan: $ObjectMetadata.Link<UniswapQuotePlan, false>;
-      registration: $ObjectMetadata.Link<EnsV2Registration, false>;
+      evidenceForPlan: $ObjectMetadata.Link<UniswapQuotePlan, false>;
+      evidenceForRegistration: $ObjectMetadata.Link<EnsV2Registration, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +213,6 @@ export interface WalletHandoffEvidence extends $ObjectTypeDefinition {
        *   display name: 'EntityId'
        */
       entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EvidenceUrl'
-       */
-      evidenceUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,27 +240,51 @@ export interface WalletHandoffEvidence extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RelatedEntityId'
+       */
+      relatedEntityId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SignatureDigest'
+       */
+      signatureDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UserConfirmed'
+       *   display name: 'UserWalletAddress'
        */
-      userConfirmed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      userWalletAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WalletProvider'
-       */
-      walletProvider: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.WalletHandoffEvidence';
     status: 'ACTIVE';
