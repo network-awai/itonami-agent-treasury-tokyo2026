@@ -17,8 +17,7 @@ import type {
 
 export namespace EnsV2Registration {
   export type PropertyKeys =
-    | 'approvalTxHash'
-    | 'chainId'
+    | 'canonicalTargetId'
     | 'commitTxHash'
     | 'createdAt'
     | 'egressPermitted'
@@ -26,28 +25,26 @@ export namespace EnsV2Registration {
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplete'
+    | 'ontologyVerificationState'
+    | 'ownerAddress'
     | 'registerTxHash'
+    | 'registrationPhase'
+    | 'repositoryAnchorId'
+    | 'resolverAddress'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly handoffRecords: WalletHandoffEvidence.ObjectSet;
+    readonly handoffEvidences: WalletHandoffEvidence.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApprovalTxHash'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly approvalTxHash: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ChainId'
-     */
-    readonly chainId: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -93,15 +90,39 @@ export namespace EnsV2Registration {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OwnerAddress'
+     */
+    readonly ownerAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RegisterTxHash'
      */
     readonly registerTxHash: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegistrationPhase'
+     */
+    readonly registrationPhase: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ResolverAddress'
+     */
+    readonly resolverAddress: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -144,7 +165,7 @@ export interface EnsV2Registration extends $ObjectTypeDefinition {
     strictProps: EnsV2Registration.StrictProps;
     requiredProps: 'entityId';
     apiName: 'EnsV2Registration';
-    description: 'An ENSv2 name registration lifecycle on Sepolia, covering approval, commit, and register steps with wallet handoff.';
+    description: 'An ENSv2 name registration lifecycle on Sepolia, tracking approval, commit, and register phases with browser-wallet handoff evidence.';
     displayName: 'ENSv2 Registration';
     icon: {
       type: 'blueprint';
@@ -153,13 +174,13 @@ export interface EnsV2Registration extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      handoffRecords: $ObjectMetadata.Link<WalletHandoffEvidence, true>;
+      handoffEvidences: $ObjectMetadata.Link<WalletHandoffEvidence, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -168,15 +189,9 @@ export interface EnsV2Registration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ApprovalTxHash'
+       *   display name: 'CanonicalTargetId'
        */
-      approvalTxHash: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChainId'
-       */
-      chainId: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +237,39 @@ export interface EnsV2Registration extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'OntologyVerificationState'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OwnerAddress'
+       */
+      ownerAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RegisterTxHash'
        */
       registerTxHash: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegistrationPhase'
+       */
+      registrationPhase: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ResolverAddress'
+       */
+      resolverAddress: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

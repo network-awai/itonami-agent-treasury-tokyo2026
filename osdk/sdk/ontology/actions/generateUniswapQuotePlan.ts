@@ -11,16 +11,22 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace generateUniswapQuotePlan {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    amountInWei: {
+      displayName: 'AmountInWei';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
-    };
-    deadline: {
-      displayName: 'Deadline';
-      multiplicity: false;
-      nullable: true;
       type: 'timestamp';
     };
     egressPermitted: {
@@ -41,29 +47,29 @@ export namespace generateUniswapQuotePlan {
       nullable: false;
       type: 'string';
     };
+    expectedAmountOut: {
+      displayName: 'ExpectedAmountOut';
+      multiplicity: false;
+      nullable: true;
+      type: 'double';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    inputAmount: {
-      displayName: 'InputAmount';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
-    minOutputAmount: {
-      displayName: 'MinOutputAmount';
+    minAmountOut: {
+      displayName: 'MinAmountOut';
       multiplicity: false;
       nullable: true;
       type: 'double';
     };
-    outputAmount: {
-      displayName: 'OutputAmount';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
-      nullable: false;
-      type: 'double';
+      nullable: true;
+      type: 'string';
     };
     quoteId: {
       displayName: 'QuoteId';
@@ -71,10 +77,22 @@ export namespace generateUniswapQuotePlan {
       nullable: false;
       type: 'string';
     };
-    recipientAddress: {
-      displayName: 'RecipientAddress';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    sourceToken: {
+      displayName: 'SourceToken';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    targetToken: {
+      displayName: 'TargetToken';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -92,12 +110,14 @@ export namespace generateUniswapQuotePlan {
   };
 
   /**
-   * Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks.
+   * Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation.
    */
   export interface Params {
-    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly amountInWei?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly deadline?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,17 +125,21 @@ export namespace generateUniswapQuotePlan {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly expectedAmountOut?: ActionParam.PrimitiveType<'double'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly inputAmount: ActionParam.PrimitiveType<'double'>;
+    readonly minAmountOut?: ActionParam.PrimitiveType<'double'> | null;
 
-    readonly minOutputAmount?: ActionParam.PrimitiveType<'double'> | null;
-
-    readonly outputAmount: ActionParam.PrimitiveType<'double'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly quoteId: ActionParam.PrimitiveType<'string'>;
 
-    readonly recipientAddress?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceToken: ActionParam.PrimitiveType<'string'>;
+
+    readonly targetToken: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,7 +149,7 @@ export namespace generateUniswapQuotePlan {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks.
+     * Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: generateUniswapQuotePlan.Params,
@@ -140,30 +164,33 @@ export namespace generateUniswapQuotePlan {
 }
 
 /**
- * Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks.
+ * Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [amountInWei]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"timestamp">} [deadline]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"double">} [expectedAmountOut]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"double">} inputAmount
- * @param {ActionParam.PrimitiveType<"double">} [minOutputAmount]
- * @param {ActionParam.PrimitiveType<"double">} outputAmount
+ * @param {ActionParam.PrimitiveType<"double">} [minAmountOut]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} quoteId
- * @param {ActionParam.PrimitiveType<"string">} [recipientAddress]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceToken
+ * @param {ActionParam.PrimitiveType<"string">} targetToken
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface generateUniswapQuotePlan extends ActionDefinition<generateUniswapQuotePlan.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'generateUniswapQuotePlan';
-    description: 'Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks.';
+    description: 'Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation.';
     displayName: 'Generate Uniswap Quote Plan';
     modifiedEntities: {
       UniswapQuotePlan: {

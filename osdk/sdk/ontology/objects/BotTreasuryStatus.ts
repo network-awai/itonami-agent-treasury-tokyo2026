@@ -17,30 +17,40 @@ import type {
 
 export namespace BotTreasuryStatus {
   export type PropertyKeys =
-    | 'chainId'
+    | 'activeAgentCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'governancePosture'
     | 'governanceStatus'
-    | 'isUnavailable'
+    | 'ontologyVerificationState'
+    | 'pendingOperations'
+    | 'repositoryAnchorId'
     | 'snapshotTimestamp'
+    | 'totalUsdcBalance'
+    | 'totalWethBalance'
     | 'updatedAt'
-    | 'usdcBalance'
-    | 'validationDigest'
-    | 'wethBalance';
+    | 'validationDigest';
 
   export interface Links {
-    readonly agent: $SingleLinkAccessor<TreasuryAgent>;
+    readonly includedAgents: TreasuryAgent.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChainId'
+     *   display name: 'ActiveAgentCount'
      */
-    readonly chainId: $PropType['integer'] | undefined;
+    readonly activeAgentCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,15 +78,33 @@ export namespace BotTreasuryStatus {
     /**
      *   property status: active
      *
+     *   display name: 'GovernancePosture'
+     */
+    readonly governancePosture: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsUnavailable'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isUnavailable: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PendingOperations'
+     */
+    readonly pendingOperations: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,27 +114,27 @@ export namespace BotTreasuryStatus {
     /**
      *   property status: active
      *
+     *   display name: 'TotalUsdcBalance'
+     */
+    readonly totalUsdcBalance: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TotalWethBalance'
+     */
+    readonly totalWethBalance: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'UsdcBalance'
-     */
-    readonly usdcBalance: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WethBalance'
-     */
-    readonly wethBalance: $PropType['double'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -137,7 +165,7 @@ export interface BotTreasuryStatus extends $ObjectTypeDefinition {
     strictProps: BotTreasuryStatus.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BotTreasuryStatus';
-    description: 'Read-only snapshot of current bot treasury balances and positions across chains, fetched from the evidence page.';
+    description: 'A point-in-time snapshot of the bot economy treasury state, aggregating balances, pending operations, and governance posture.';
     displayName: 'Bot Treasury Status';
     icon: {
       type: 'blueprint';
@@ -146,13 +174,13 @@ export interface BotTreasuryStatus extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agent: $ObjectMetadata.Link<TreasuryAgent, false>;
+      includedAgents: $ObjectMetadata.Link<TreasuryAgent, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,9 +189,15 @@ export interface BotTreasuryStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ChainId'
+       *   display name: 'ActiveAgentCount'
        */
-      chainId: $PropertyDef<'integer', 'nullable', 'single'>;
+      activeAgentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,15 +225,33 @@ export interface BotTreasuryStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GovernancePosture'
+       */
+      governancePosture: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsUnavailable'
+       *   display name: 'OntologyVerificationState'
        */
-      isUnavailable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PendingOperations'
+       */
+      pendingOperations: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,27 +261,27 @@ export interface BotTreasuryStatus extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'TotalUsdcBalance'
+       */
+      totalUsdcBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TotalWethBalance'
+       */
+      totalWethBalance: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'UpdatedAt'
        */
       updatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'UsdcBalance'
-       */
-      usdcBalance: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WethBalance'
-       */
-      wethBalance: $PropertyDef<'double', 'nullable', 'single'>;
     };
     rid: 'ri.BotTreasuryStatus';
     status: 'ACTIVE';

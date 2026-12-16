@@ -18,38 +18,47 @@ import type {
 
 export namespace UniswapQuotePlan {
   export type PropertyKeys =
+    | 'amountInWei'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'deadline'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'expectedAmountOut'
     | 'governanceStatus'
-    | 'inputAmount'
-    | 'minOutputAmount'
-    | 'outputAmount'
+    | 'minAmountOut'
+    | 'ontologyVerificationState'
     | 'quoteId'
-    | 'recipientAddress'
+    | 'repositoryAnchorId'
+    | 'sourceToken'
+    | 'targetToken'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agent: $SingleLinkAccessor<TreasuryAgent>;
-    readonly handoffRecords: WalletHandoffEvidence.ObjectSet;
+    readonly handoffEvidences: WalletHandoffEvidence.ObjectSet;
+    readonly planningAgent: $SingleLinkAccessor<TreasuryAgent>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CreatedAt'
+     *   display name: 'AmountInWei'
      */
-    readonly createdAt: $PropType['timestamp'] | undefined;
+    readonly amountInWei: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Deadline'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly deadline: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreatedAt'
+     */
+    readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -71,27 +80,27 @@ export namespace UniswapQuotePlan {
     /**
      *   property status: active
      *
+     *   display name: 'ExpectedAmountOut'
+     */
+    readonly expectedAmountOut: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'InputAmount'
+     *   display name: 'MinAmountOut'
      */
-    readonly inputAmount: $PropType['double'] | undefined;
+    readonly minAmountOut: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinOutputAmount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly minOutputAmount: $PropType['double'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OutputAmount'
-     */
-    readonly outputAmount: $PropType['double'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -101,9 +110,21 @@ export namespace UniswapQuotePlan {
     /**
      *   property status: active
      *
-     *   display name: 'RecipientAddress'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly recipientAddress: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceToken'
+     */
+    readonly sourceToken: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetToken'
+     */
+    readonly targetToken: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -146,7 +167,7 @@ export interface UniswapQuotePlan extends $ObjectTypeDefinition {
     strictProps: UniswapQuotePlan.StrictProps;
     requiredProps: 'entityId';
     apiName: 'UniswapQuotePlan';
-    description: 'A planned Uniswap v3 WETH-to-USDC swap on Base with pre-flight balance, allowance, minimum-output, recipient, and deadline checks.';
+    description: 'A planned Uniswap v3 WETH-to-USDC swap on Base with full pre-flight checks including balance, allowance, minimum-output, recipient, and deadline validation.';
     displayName: 'Uniswap Quote Plan';
     icon: {
       type: 'blueprint';
@@ -155,14 +176,14 @@ export interface UniswapQuotePlan extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agent: $ObjectMetadata.Link<TreasuryAgent, false>;
-      handoffRecords: $ObjectMetadata.Link<WalletHandoffEvidence, true>;
+      handoffEvidences: $ObjectMetadata.Link<WalletHandoffEvidence, true>;
+      planningAgent: $ObjectMetadata.Link<TreasuryAgent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -171,15 +192,21 @@ export interface UniswapQuotePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CreatedAt'
+       *   display name: 'AmountInWei'
        */
-      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      amountInWei: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Deadline'
+       *   display name: 'CanonicalTargetId'
        */
-      deadline: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreatedAt'
+       */
+      createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,27 +228,27 @@ export interface UniswapQuotePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ExpectedAmountOut'
+       */
+      expectedAmountOut: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'InputAmount'
+       *   display name: 'MinAmountOut'
        */
-      inputAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      minAmountOut: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinOutputAmount'
+       *   display name: 'OntologyVerificationState'
        */
-      minOutputAmount: $PropertyDef<'double', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OutputAmount'
-       */
-      outputAmount: $PropertyDef<'double', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -231,9 +258,21 @@ export interface UniswapQuotePlan extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RecipientAddress'
+       *   display name: 'RepositoryAnchorId'
        */
-      recipientAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceToken'
+       */
+      sourceToken: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetToken'
+       */
+      targetToken: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

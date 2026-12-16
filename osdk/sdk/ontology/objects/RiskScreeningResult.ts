@@ -17,24 +17,32 @@ import type {
 
 export namespace RiskScreeningResult {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isGatePassed'
+    | 'ontologyVerificationState'
     | 'payeeAddress'
-    | 'riskClassification'
+    | 'repositoryAnchorId'
+    | 'riskScore'
     | 'scanTimestamp'
-    | 'screeningSource'
+    | 'screeningStatus'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly agent: $SingleLinkAccessor<TreasuryAgent>;
+    readonly screenedAgent: $SingleLinkAccessor<TreasuryAgent>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,9 +76,9 @@ export namespace RiskScreeningResult {
     /**
      *   property status: active
      *
-     *   display name: 'IsGatePassed'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isGatePassed: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -80,9 +88,15 @@ export namespace RiskScreeningResult {
     /**
      *   property status: active
      *
-     *   display name: 'RiskClassification'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly riskClassification: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RiskScore'
+     */
+    readonly riskScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
@@ -92,9 +106,9 @@ export namespace RiskScreeningResult {
     /**
      *   property status: active
      *
-     *   display name: 'ScreeningSource'
+     *   display name: 'ScreeningStatus'
      */
-    readonly screeningSource: $PropType['string'] | undefined;
+    readonly screeningStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface RiskScreeningResult extends $ObjectTypeDefinition {
     strictProps: RiskScreeningResult.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RiskScreeningResult';
-    description: 'Outcome of an Intercepta Quick Scan gate evaluation for a payee, classifying risk as clear, risky, or unavailable.';
+    description: 'Outcome of an Intercepta Quick Scan gate check for an x402 payee, classifying the counterparty as clear, risky, or unavailable.';
     displayName: 'Risk Screening Result';
     icon: {
       type: 'blueprint';
@@ -146,18 +160,24 @@ export interface RiskScreeningResult extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      agent: $ObjectMetadata.Link<TreasuryAgent, false>;
+      screenedAgent: $ObjectMetadata.Link<TreasuryAgent, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,9 +211,9 @@ export interface RiskScreeningResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsGatePassed'
+       *   display name: 'OntologyVerificationState'
        */
-      isGatePassed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,9 +223,15 @@ export interface RiskScreeningResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RiskClassification'
+       *   display name: 'RepositoryAnchorId'
        */
-      riskClassification: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RiskScore'
+       */
+      riskScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +241,9 @@ export interface RiskScreeningResult extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ScreeningSource'
+       *   display name: 'ScreeningStatus'
        */
-      screeningSource: $PropertyDef<'string', 'nullable', 'single'>;
+      screeningStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

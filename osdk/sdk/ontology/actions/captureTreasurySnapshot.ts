@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace captureTreasurySnapshot {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    chainId: {
-      displayName: 'ChainId';
+    activeAgentCount: {
+      displayName: 'ActiveAgentCount';
       multiplicity: false;
       nullable: true;
       type: 'integer';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,17 +47,35 @@ export namespace captureTreasurySnapshot {
       nullable: false;
       type: 'string';
     };
+    governancePosture: {
+      displayName: 'GovernancePosture';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isUnavailable: {
-      displayName: 'IsUnavailable';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    pendingOperations: {
+      displayName: 'PendingOperations';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     snapshotTimestamp: {
       displayName: 'SnapshotTimestamp';
@@ -59,17 +83,23 @@ export namespace captureTreasurySnapshot {
       nullable: false;
       type: 'timestamp';
     };
+    totalUsdcBalance: {
+      displayName: 'TotalUsdcBalance';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    totalWethBalance: {
+      displayName: 'TotalWethBalance';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
-    };
-    usdcBalance: {
-      displayName: 'UsdcBalance';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -77,19 +107,15 @@ export namespace captureTreasurySnapshot {
       nullable: false;
       type: 'string';
     };
-    wethBalance: {
-      displayName: 'WethBalance';
-      multiplicity: false;
-      nullable: false;
-      type: 'double';
-    };
   };
 
   /**
-   * Fetch and record a read-only snapshot of current bot treasury balances and positions.
+   * Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents.
    */
   export interface Params {
-    readonly chainId?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly activeAgentCount?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -99,25 +125,31 @@ export namespace captureTreasurySnapshot {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly governancePosture?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isUnavailable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly pendingOperations?: ActionParam.PrimitiveType<'integer'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly snapshotTimestamp: ActionParam.PrimitiveType<'timestamp'>;
 
+    readonly totalUsdcBalance: ActionParam.PrimitiveType<'double'>;
+
+    readonly totalWethBalance: ActionParam.PrimitiveType<'double'>;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly usdcBalance: ActionParam.PrimitiveType<'double'>;
-
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly wethBalance: ActionParam.PrimitiveType<'double'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Fetch and record a read-only snapshot of current bot treasury balances and positions.
+     * Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: captureTreasurySnapshot.Params,
@@ -132,29 +164,33 @@ export namespace captureTreasurySnapshot {
 }
 
 /**
- * Fetch and record a read-only snapshot of current bot treasury balances and positions.
+ * Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"integer">} [chainId]
+ * @param {ActionParam.PrimitiveType<"integer">} [activeAgentCount]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} [governancePosture]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isUnavailable]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"integer">} [pendingOperations]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} snapshotTimestamp
+ * @param {ActionParam.PrimitiveType<"double">} totalUsdcBalance
+ * @param {ActionParam.PrimitiveType<"double">} totalWethBalance
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"double">} usdcBalance
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"double">} wethBalance
  */
 export interface captureTreasurySnapshot extends ActionDefinition<captureTreasurySnapshot.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'captureTreasurySnapshot';
-    description: 'Fetch and record a read-only snapshot of current bot treasury balances and positions.';
+    description: 'Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents.';
     displayName: 'Capture Treasury Snapshot';
     modifiedEntities: {
       BotTreasuryStatus: {

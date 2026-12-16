@@ -1,0 +1,30 @@
+; Markdown Documentation OaC Manifest for network-awai/itonami-agent-treasury-tokyo2026
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology network.awai.itonamiagenttreasurytokyo2026.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "network-awai/itonami-agent-treasury-tokyo2026")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 3)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "FEEDBACK.md")
+    (:md/role :doc)
+    (:md/bytes 2710)
+    (:md/sha256 "332d731eb981f3568f3dfb079e2906d28b1f1cba373b06aca06dff65a52d2f3c"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 4559)
+    (:md/sha256 "34741cdde58bd6307f23c21ea59b51f1f7a49fa8ea7c6e23da96f89e279a1403"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "SUBMISSION.md")
+    (:md/role :doc)
+    (:md/bytes 5920)
+    (:md/sha256 "dc8df6d143df29ede143ed53fcea322687d139807413aee0ef9404f295f382dd"))
+
+)

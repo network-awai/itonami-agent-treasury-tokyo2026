@@ -13,6 +13,8 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BotTreasuryStatus,
   EnsV2Registration,
+  RepositoryAnchor,
+  SekaiShushuDomain,
   RiskScreeningResult,
   TreasuryAgent,
   UniswapQuotePlan,

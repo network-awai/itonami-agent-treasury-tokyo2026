@@ -2,7 +2,7 @@
   "actionTypes": {
     "capture-treasury-snapshot": {
       "apiName": "capture-treasury-snapshot",
-      "description": "Fetch and record a read-only snapshot of current bot treasury balances and positions.",
+      "description": "Creates a new point-in-time snapshot of the bot economy treasury state, aggregating balances and governance posture across all active agents.",
       "displayName": "Capture Treasury Snapshot",
       "operations": [
         {
@@ -11,12 +11,21 @@
         }
       ],
       "parameters": {
-        "chainId": {
+        "activeAgentCount": {
           "dataType": {
             "type": "integer"
           },
           "description": "",
-          "displayName": "ChainId",
+          "displayName": "ActiveAgentCount",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -74,6 +83,15 @@
             }
           }
         },
+        "governancePosture": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernancePosture",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -109,12 +127,30 @@
             }
           }
         },
-        "isUnavailable": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsUnavailable",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "pendingOperations": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "PendingOperations",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -127,6 +163,24 @@
           "required": true,
           "typeClasses": []
         },
+        "totalUsdcBalance": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalUsdcBalance",
+          "required": true,
+          "typeClasses": []
+        },
+        "totalWethBalance": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "TotalWethBalance",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -134,15 +188,6 @@
           "description": "",
           "displayName": "UpdatedAt",
           "required": false,
-          "typeClasses": []
-        },
-        "usdcBalance": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "UsdcBalance",
-          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -153,15 +198,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "wethBalance": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "WethBalance",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.capture-treasury-snapshot",
@@ -169,7 +205,7 @@
     },
     "generate-uniswap-quote-plan": {
       "apiName": "generate-uniswap-quote-plan",
-      "description": "Query QuoterV2 for a WETH-to-USDC quote on Base and produce an unsigned SwapRouter02 transaction plan with pre-flight checks.",
+      "description": "Queries Uniswap v3 QuoterV2 for a WETH-to-USDC quote on Base and produces an unsigned SwapRouter02 transaction plan with full pre-flight validation.",
       "displayName": "Generate Uniswap Quote Plan",
       "operations": [
         {
@@ -178,6 +214,24 @@
         }
       ],
       "parameters": {
+        "amountInWei": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "AmountInWei",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -185,15 +239,6 @@
           "description": "",
           "displayName": "CreatedAt",
           "required": true,
-          "typeClasses": []
-        },
-        "deadline": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "Deadline",
-          "required": false,
           "typeClasses": []
         },
         "egressPermitted": {
@@ -241,6 +286,15 @@
             }
           }
         },
+        "expectedAmountOut": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "ExpectedAmountOut",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -276,31 +330,22 @@
             }
           }
         },
-        "inputAmount": {
+        "minAmountOut": {
           "dataType": {
             "type": "double"
           },
           "description": "",
-          "displayName": "InputAmount",
-          "required": true,
-          "typeClasses": []
-        },
-        "minOutputAmount": {
-          "dataType": {
-            "type": "double"
-          },
-          "description": "",
-          "displayName": "MinOutputAmount",
+          "displayName": "MinAmountOut",
           "required": false,
           "typeClasses": []
         },
-        "outputAmount": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "double"
+            "type": "string"
           },
           "description": "",
-          "displayName": "OutputAmount",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
         "quoteId": {
@@ -312,13 +357,31 @@
           "required": true,
           "typeClasses": []
         },
-        "recipientAddress": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RecipientAddress",
+          "displayName": "RepositoryAnchorId",
           "required": false,
+          "typeClasses": []
+        },
+        "sourceToken": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceToken",
+          "required": true,
+          "typeClasses": []
+        },
+        "targetToken": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetToken",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -345,7 +408,7 @@
     },
     "initiate-ensv2-preflight": {
       "apiName": "initiate-ensv2-preflight",
-      "description": "Run ENSv2 Sepolia preflight checks for a name registration and create the registration lifecycle record.",
+      "description": "Initiates the ENSv2 Sepolia registration preflight phase, validating name availability, resolver configuration, and preparing for browser-wallet handoff.",
       "displayName": "Initiate ENSv2 Preflight",
       "operations": [
         {
@@ -354,22 +417,13 @@
         }
       ],
       "parameters": {
-        "approvalTxHash": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ApprovalTxHash",
-          "required": true,
-          "typeClasses": []
-        },
-        "chainId": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ChainId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "commitTxHash": {
@@ -479,13 +533,22 @@
             }
           }
         },
-        "isComplete": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsComplete",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "ownerAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OwnerAddress",
+          "required": true,
           "typeClasses": []
         },
         "registerTxHash": {
@@ -495,6 +558,33 @@
           "description": "",
           "displayName": "RegisterTxHash",
           "required": false,
+          "typeClasses": []
+        },
+        "registrationPhase": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RegistrationPhase",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "resolverAddress": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ResolverAddress",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -521,7 +611,7 @@
     },
     "record-wallet-handoff": {
       "apiName": "record-wallet-handoff",
-      "description": "Log a browser-wallet handoff event where the user was prompted to sign an on-chain transaction.",
+      "description": "Records cryptographic evidence of a browser-wallet handoff event, binding the user click to the associated quote plan or registration.",
       "displayName": "Record Wallet Handoff",
       "operations": [
         {
@@ -530,6 +620,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -554,15 +653,6 @@
           },
           "description": "",
           "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "evidenceUrl": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EvidenceUrl",
           "required": true,
           "typeClasses": []
         },
@@ -646,6 +736,51 @@
           "required": true,
           "typeClasses": []
         },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "relatedEntityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RelatedEntityId",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "signatureDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SignatureDigest",
+          "required": true,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -655,13 +790,13 @@
           "required": false,
           "typeClasses": []
         },
-        "userConfirmed": {
+        "userWalletAddress": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "UserConfirmed",
-          "required": false,
+          "displayName": "UserWalletAddress",
+          "required": true,
           "typeClasses": []
         },
         "validationDigest": {
@@ -672,15 +807,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "walletProvider": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "WalletProvider",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.record-wallet-handoff",
@@ -688,7 +814,7 @@
     },
     "run-intercepta-quick-scan": {
       "apiName": "run-intercepta-quick-scan",
-      "description": "Execute an Intercepta Quick Scan gate for a given x402 payee address and produce a risk classification result.",
+      "description": "Executes an Intercepta Quick Scan gate check for an x402 payee address, producing a CLEAR, RISKY, or UNAVAILABLE classification with risk score.",
       "displayName": "Run Intercepta Quick Scan",
       "operations": [
         {
@@ -697,6 +823,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -786,12 +921,12 @@
             }
           }
         },
-        "isGatePassed": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsGatePassed",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -804,12 +939,21 @@
           "required": true,
           "typeClasses": []
         },
-        "riskClassification": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RiskClassification",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "riskScore": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RiskScore",
           "required": true,
           "typeClasses": []
         },
@@ -819,16 +963,16 @@
           },
           "description": "",
           "displayName": "ScanTimestamp",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "screeningSource": {
+        "screeningStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ScreeningSource",
-          "required": false,
+          "displayName": "ScreeningStatus",
+          "required": true,
           "typeClasses": []
         },
         "updatedAt": {
@@ -856,117 +1000,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for network-awai/itonami-agent-treasury-tokyo2026 under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BotTreasuryStatus": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -975,11 +1111,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "agent",
-          "cardinality": "ONE",
-          "displayName": "agent",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TreasuryAgent.agent-treasury-snapshots.BotTreasuryStatus",
+          "apiName": "includedAgents",
+          "cardinality": "MANY",
+          "displayName": "includedAgents",
+          "linkTypeRid": "ri.BotTreasuryStatus.treasury-status-agent-snapshot.TreasuryAgent",
           "objectTypeApiName": "TreasuryAgent",
           "status": "ACTIVE"
         }
@@ -988,7 +1123,7 @@
         "aliases": [],
         "apiName": "BotTreasuryStatus",
         "datasources": [],
-        "description": "Read-only snapshot of current bot treasury balances and positions across chains, fetched from the evidence page.",
+        "description": "A point-in-time snapshot of the bot economy treasury state, aggregating balances, pending operations, and governance posture.",
         "displayName": "Bot Treasury Status",
         "icon": {
           "color": "#2D72D2",
@@ -998,12 +1133,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "chainId": {
+          "activeAgentCount": {
             "dataType": {
               "type": "integer"
             },
-            "displayName": "ChainId",
-            "rid": "ri.BotTreasuryStatus.chainId",
+            "displayName": "ActiveAgentCount",
+            "rid": "ri.BotTreasuryStatus.activeAgentCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BotTreasuryStatus.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1058,6 +1205,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "governancePosture": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GovernancePosture",
+            "rid": "ri.BotTreasuryStatus.governancePosture",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1070,12 +1229,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isUnavailable": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsUnavailable",
-            "rid": "ri.BotTreasuryStatus.isUnavailable",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BotTreasuryStatus.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "pendingOperations": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "PendingOperations",
+            "rid": "ri.BotTreasuryStatus.pendingOperations",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BotTreasuryStatus.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1094,24 +1277,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "updatedAt": {
+          "totalUsdcBalance": {
             "dataType": {
-              "type": "timestamp"
+              "type": "double"
             },
-            "displayName": "UpdatedAt",
-            "rid": "ri.BotTreasuryStatus.updatedAt",
+            "displayName": "TotalUsdcBalance",
+            "rid": "ri.BotTreasuryStatus.totalUsdcBalance",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "usdcBalance": {
+          "totalWethBalance": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "UsdcBalance",
-            "rid": "ri.BotTreasuryStatus.usdcBalance",
+            "displayName": "TotalWethBalance",
+            "rid": "ri.BotTreasuryStatus.totalWethBalance",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "updatedAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "UpdatedAt",
+            "rid": "ri.BotTreasuryStatus.updatedAt",
             "status": {
               "type": "active"
             },
@@ -1129,18 +1324,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "wethBalance": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "WethBalance",
-            "rid": "ri.BotTreasuryStatus.wethBalance",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.BotTreasuryStatus",
@@ -1152,7 +1335,7 @@
     "EnsV2Registration": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1161,10 +1344,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "handoffRecords",
+          "apiName": "handoffEvidences",
           "cardinality": "MANY",
-          "displayName": "handoffRecords",
-          "linkTypeRid": "ri.EnsV2Registration.registration-handoffs.WalletHandoffEvidence",
+          "displayName": "handoffEvidences",
+          "linkTypeRid": "ri.EnsV2Registration.ens-registration-handoff-evidence.WalletHandoffEvidence",
           "objectTypeApiName": "WalletHandoffEvidence",
           "status": "ACTIVE"
         }
@@ -1173,7 +1356,7 @@
         "aliases": [],
         "apiName": "EnsV2Registration",
         "datasources": [],
-        "description": "An ENSv2 name registration lifecycle on Sepolia, covering approval, commit, and register steps with wallet handoff.",
+        "description": "An ENSv2 name registration lifecycle on Sepolia, tracking approval, commit, and register phases with browser-wallet handoff evidence.",
         "displayName": "ENSv2 Registration",
         "icon": {
           "color": "#2D72D2",
@@ -1183,24 +1366,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "approvalTxHash": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ApprovalTxHash",
-            "rid": "ri.EnsV2Registration.approvalTxHash",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "chainId": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ChainId",
-            "rid": "ri.EnsV2Registration.chainId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.EnsV2Registration.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1291,12 +1462,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsComplete",
-            "rid": "ri.EnsV2Registration.isComplete",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.EnsV2Registration.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ownerAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OwnerAddress",
+            "rid": "ri.EnsV2Registration.ownerAddress",
             "status": {
               "type": "active"
             },
@@ -1309,6 +1492,42 @@
             },
             "displayName": "RegisterTxHash",
             "rid": "ri.EnsV2Registration.registerTxHash",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registrationPhase": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RegistrationPhase",
+            "rid": "ri.EnsV2Registration.registrationPhase",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.EnsV2Registration.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "resolverAddress": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ResolverAddress",
+            "rid": "ri.EnsV2Registration.resolverAddress",
             "status": {
               "type": "active"
             },
@@ -1349,7 +1568,7 @@
     "RiskScreeningResult": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1358,11 +1577,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "agent",
+          "apiName": "screenedAgent",
           "cardinality": "ONE",
-          "displayName": "agent",
+          "displayName": "screenedAgent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TreasuryAgent.agent-screening-results.RiskScreeningResult",
+          "linkTypeRid": "ri.TreasuryAgent.agent-screening-result.RiskScreeningResult",
           "objectTypeApiName": "TreasuryAgent",
           "status": "ACTIVE"
         }
@@ -1371,7 +1590,7 @@
         "aliases": [],
         "apiName": "RiskScreeningResult",
         "datasources": [],
-        "description": "Outcome of an Intercepta Quick Scan gate evaluation for a payee, classifying risk as clear, risky, or unavailable.",
+        "description": "Outcome of an Intercepta Quick Scan gate check for an x402 payee, classifying the counterparty as clear, risky, or unavailable.",
         "displayName": "Risk Screening Result",
         "icon": {
           "color": "#2D72D2",
@@ -1381,6 +1600,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RiskScreeningResult.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1441,12 +1672,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isGatePassed": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsGatePassed",
-            "rid": "ri.RiskScreeningResult.isGatePassed",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RiskScreeningResult.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1465,12 +1696,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "riskClassification": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RiskClassification",
-            "rid": "ri.RiskScreeningResult.riskClassification",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RiskScreeningResult.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "riskScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RiskScore",
+            "rid": "ri.RiskScreeningResult.riskScore",
             "status": {
               "type": "active"
             },
@@ -1489,12 +1732,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "screeningSource": {
+          "screeningStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ScreeningSource",
-            "rid": "ri.RiskScreeningResult.screeningSource",
+            "displayName": "ScreeningStatus",
+            "rid": "ri.RiskScreeningResult.screeningStatus",
             "status": {
               "type": "active"
             },
@@ -1535,7 +1778,7 @@
     "TreasuryAgent": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1547,7 +1790,7 @@
           "apiName": "screeningResults",
           "cardinality": "MANY",
           "displayName": "screeningResults",
-          "linkTypeRid": "ri.TreasuryAgent.agent-screening-results.RiskScreeningResult",
+          "linkTypeRid": "ri.TreasuryAgent.agent-screening-result.RiskScreeningResult",
           "objectTypeApiName": "RiskScreeningResult",
           "status": "ACTIVE"
         },
@@ -1555,16 +1798,35 @@
           "apiName": "quotePlans",
           "cardinality": "MANY",
           "displayName": "quotePlans",
-          "linkTypeRid": "ri.TreasuryAgent.agent-quote-plans.UniswapQuotePlan",
+          "linkTypeRid": "ri.TreasuryAgent.agent-quote-plan.UniswapQuotePlan",
           "objectTypeApiName": "UniswapQuotePlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "treasurySnapshots",
-          "cardinality": "MANY",
-          "displayName": "treasurySnapshots",
-          "linkTypeRid": "ri.TreasuryAgent.agent-treasury-snapshots.BotTreasuryStatus",
+          "apiName": "statusSnapshot",
+          "cardinality": "ONE",
+          "displayName": "statusSnapshot",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BotTreasuryStatus.treasury-status-agent-snapshot.TreasuryAgent",
           "objectTypeApiName": "BotTreasuryStatus",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-agent-treasury-tokyo2026-to-repository-anchor.TreasuryAgent",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-agent-treasury-tokyo2026-to-canonical-parent.TreasuryAgent",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1572,7 +1834,7 @@
         "aliases": [],
         "apiName": "TreasuryAgent",
         "datasources": [],
-        "description": "An autonomous on-chain agent that manages treasury assets and executes financial operations on behalf of the Itonami protocol.",
+        "description": "An autonomous bot agent that manages on-chain treasury assets and executes financial operations under governance constraints.",
         "displayName": "Treasury Agent",
         "icon": {
           "color": "#2D72D2",
@@ -1582,12 +1844,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "agentLabel": {
+          "agentName": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AgentLabel",
-            "rid": "ri.TreasuryAgent.agentLabel",
+            "displayName": "AgentName",
+            "rid": "ri.TreasuryAgent.agentName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TreasuryAgent.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1678,12 +1952,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastHeartbeat": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastHeartbeat",
-            "rid": "ri.TreasuryAgent.lastHeartbeat",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TreasuryAgent.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TreasuryAgent.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "treasuryBalanceUsdc": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TreasuryBalanceUsdc",
+            "rid": "ri.TreasuryAgent.treasuryBalanceUsdc",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "treasuryBalanceWeth": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "TreasuryBalanceWeth",
+            "rid": "ri.TreasuryAgent.treasuryBalanceWeth",
             "status": {
               "type": "active"
             },
@@ -1736,7 +2046,7 @@
     "UniswapQuotePlan": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1745,19 +2055,19 @@
       },
       "linkTypes": [
         {
-          "apiName": "agent",
+          "apiName": "planningAgent",
           "cardinality": "ONE",
-          "displayName": "agent",
+          "displayName": "planningAgent",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TreasuryAgent.agent-quote-plans.UniswapQuotePlan",
+          "linkTypeRid": "ri.TreasuryAgent.agent-quote-plan.UniswapQuotePlan",
           "objectTypeApiName": "TreasuryAgent",
           "status": "ACTIVE"
         },
         {
-          "apiName": "handoffRecords",
+          "apiName": "handoffEvidences",
           "cardinality": "MANY",
-          "displayName": "handoffRecords",
-          "linkTypeRid": "ri.UniswapQuotePlan.quote-plan-handoffs.WalletHandoffEvidence",
+          "displayName": "handoffEvidences",
+          "linkTypeRid": "ri.UniswapQuotePlan.quote-plan-handoff-evidence.WalletHandoffEvidence",
           "objectTypeApiName": "WalletHandoffEvidence",
           "status": "ACTIVE"
         }
@@ -1766,7 +2076,7 @@
         "aliases": [],
         "apiName": "UniswapQuotePlan",
         "datasources": [],
-        "description": "A planned Uniswap v3 WETH-to-USDC swap on Base with pre-flight balance, allowance, minimum-output, recipient, and deadline checks.",
+        "description": "A planned Uniswap v3 WETH-to-USDC swap on Base with full pre-flight checks including balance, allowance, minimum-output, recipient, and deadline validation.",
         "displayName": "Uniswap Quote Plan",
         "icon": {
           "color": "#2D72D2",
@@ -1776,24 +2086,36 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "createdAt": {
+          "amountInWei": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "CreatedAt",
-            "rid": "ri.UniswapQuotePlan.createdAt",
+            "displayName": "AmountInWei",
+            "rid": "ri.UniswapQuotePlan.amountInWei",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "deadline": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.UniswapQuotePlan.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "Deadline",
-            "rid": "ri.UniswapQuotePlan.deadline",
+            "displayName": "CreatedAt",
+            "rid": "ri.UniswapQuotePlan.createdAt",
             "status": {
               "type": "active"
             },
@@ -1836,6 +2158,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "expectedAmountOut": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "ExpectedAmountOut",
+            "rid": "ri.UniswapQuotePlan.expectedAmountOut",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1848,36 +2182,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "inputAmount": {
+          "minAmountOut": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "InputAmount",
-            "rid": "ri.UniswapQuotePlan.inputAmount",
+            "displayName": "MinAmountOut",
+            "rid": "ri.UniswapQuotePlan.minAmountOut",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "minOutputAmount": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "double"
+              "type": "string"
             },
-            "displayName": "MinOutputAmount",
-            "rid": "ri.UniswapQuotePlan.minOutputAmount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "outputAmount": {
-            "dataType": {
-              "type": "double"
-            },
-            "displayName": "OutputAmount",
-            "rid": "ri.UniswapQuotePlan.outputAmount",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.UniswapQuotePlan.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1896,12 +2218,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recipientAddress": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RecipientAddress",
-            "rid": "ri.UniswapQuotePlan.recipientAddress",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.UniswapQuotePlan.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceToken": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceToken",
+            "rid": "ri.UniswapQuotePlan.sourceToken",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetToken": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetToken",
+            "rid": "ri.UniswapQuotePlan.targetToken",
             "status": {
               "type": "active"
             },
@@ -1942,7 +2288,7 @@
     "WalletHandoffEvidence": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1951,20 +2297,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "quotePlan",
+          "apiName": "evidenceForPlan",
           "cardinality": "ONE",
-          "displayName": "quotePlan",
+          "displayName": "evidenceForPlan",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.UniswapQuotePlan.quote-plan-handoffs.WalletHandoffEvidence",
+          "linkTypeRid": "ri.UniswapQuotePlan.quote-plan-handoff-evidence.WalletHandoffEvidence",
           "objectTypeApiName": "UniswapQuotePlan",
           "status": "ACTIVE"
         },
         {
-          "apiName": "registration",
+          "apiName": "evidenceForRegistration",
           "cardinality": "ONE",
-          "displayName": "registration",
+          "displayName": "evidenceForRegistration",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.EnsV2Registration.registration-handoffs.WalletHandoffEvidence",
+          "linkTypeRid": "ri.EnsV2Registration.ens-registration-handoff-evidence.WalletHandoffEvidence",
           "objectTypeApiName": "EnsV2Registration",
           "status": "ACTIVE"
         }
@@ -1973,7 +2319,7 @@
         "aliases": [],
         "apiName": "WalletHandoffEvidence",
         "datasources": [],
-        "description": "Record of a browser-wallet handoff event where a user was prompted to sign an on-chain transaction, with no team-submitted transactions.",
+        "description": "Cryptographic evidence of a browser-wallet handoff event, proving that a user wallet click was required and no transaction was submitted by the project team.",
         "displayName": "Wallet Handoff Evidence",
         "icon": {
           "color": "#2D72D2",
@@ -1983,6 +2329,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.WalletHandoffEvidence.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2013,18 +2371,6 @@
             },
             "displayName": "EntityId",
             "rid": "ri.WalletHandoffEvidence.entityId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "evidenceUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "EvidenceUrl",
-            "rid": "ri.WalletHandoffEvidence.evidenceUrl",
             "status": {
               "type": "active"
             },
@@ -2079,6 +2425,66 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.WalletHandoffEvidence.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.WalletHandoffEvidence.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "relatedEntityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RelatedEntityId",
+            "rid": "ri.WalletHandoffEvidence.relatedEntityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.WalletHandoffEvidence.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "signatureDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SignatureDigest",
+            "rid": "ri.WalletHandoffEvidence.signatureDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -2091,12 +2497,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "userConfirmed": {
+          "userWalletAddress": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "UserConfirmed",
-            "rid": "ri.WalletHandoffEvidence.userConfirmed",
+            "displayName": "UserWalletAddress",
+            "rid": "ri.WalletHandoffEvidence.userWalletAddress",
             "status": {
               "type": "active"
             },
@@ -2114,18 +2520,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "walletProvider": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "WalletProvider",
-            "rid": "ri.WalletHandoffEvidence.walletProvider",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.WalletHandoffEvidence",
@@ -2133,54 +2527,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAgentTreasuryTokyo2026GovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiAgentTreasuryTokyo2026GovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-agent-treasury-tokyo2026-to-repository-anchor.TreasuryAgent",
+          "objectTypeApiName": "TreasuryAgent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAgentTreasuryTokyo2026DomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiAgentTreasuryTokyo2026DomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-agent-treasury-tokyo2026-to-canonical-parent.TreasuryAgent",
+          "objectTypeApiName": "TreasuryAgent",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "networkAwaiItonamiAgentTreasuryTokyo2026",
-    "description": "Ontology for autonomous agent treasury operations including risk screening, DEX quote planning, ENSv2 registration, and wallet handoff evidence across Base and Sepolia networks.",
+    "description": "Ontology for autonomous bot treasury operations on Base, covering risk screening, Uniswap quote planning, ENSv2 registration, wallet handoff evidence, and treasury agent lifecycle management.",
     "displayName": "Itonami Agent Treasury",
     "rid": "ri.ontology.main.ontology.network-awai-itonami-agent-treasury-tokyo2026-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },
